@@ -1,44 +1,38 @@
 # AGENTS.md
 
-本文件为所有 AI coding agent（Claude Code、Codex、OpenCode 等）提供本仓库的工作指引。
+面向所有 AI coding agent（Claude Code、Codex、OpenCode 等）的操作约定。仓库定位与导航见 `README.md`。
 
-## 沟通约定
+## 沟通
 
-- 用中文回复用户。
-- 专业术语保持英文原文（如 embedding、chunking、vector store、hybrid search），不强行翻译。
+- 用中文回复。
+- 专业术语保留英文原文（如 embedding、chunking、vector store），不强行翻译。
 
-## 仓库定位
+## 工作规则
 
-这不是一个产品代码库，而是用户与 AI agent 的协作对话工作区。话题不限：讨论技术方案、写 demo 验证想法、评估选型等。
+- **Demo 一次性**：演示代码写 `scratch/`（已 gitignore），看完即弃，不提交。
+- **素材进 `data/`**（已 gitignore）：文章、视频、音频、CSV 等原始素材。
+- 无构建/测试体系；demo 各自独立运行即可。
 
-三条核心规则：
+## Git
 
-1. **Demo 是一次性的**：演示代码写到 `scratch/`（已 gitignore），给用户看完即弃，不提交、不长期维护。
-2. **有价值的结论要沉淀为 memory**：讨论得出的可靠结论（选型决定、方案设计、踩坑经验）写入本仓库的 memory 系统，参考 OpenClaw 的 markdown 记忆管理方式。
-3. **外部素材放 `data/`**（已 gitignore）：下载的文章、视频、音频、CSV 等原始素材统一放这里，供讨论和 demo 使用；不提交到 git。
+- 默认不执行 `git add`、`git commit` 等写操作。完成修改后，在回复末尾用代码块给出 commit message，由用户复制后自行提交。`git status`、`git diff`、`git log` 等只读命令不受限制。
+- 例外：用户明确下令提交（如「提交一下」「commit」）时，才执行 `git add` 和 `git commit`。授权只对当次指令有效；只暂存本次任务改动的文件，不用 `git add -A` 或 `git add .`。
+- 每次提交前，先确认当前分支，再执行 `git fetch -p` 检查本地与远程是否同步。如果不在 `main`、本地落后远程或已分叉，暂停提交，告诉我分支和差异，等我确认后再继续；如果只是有未推送的提交，提交后顺带提醒即可。
+- **不要自动推送**：`git push` 默认由用户手动执行。用户明确下令推送（如「推送」「push」）时才执行，授权只对当次指令有效；要求提交不等于要求推送。
+- 同步远程分支时使用 `git fetch -p && git rebase`，不使用 `git pull`。
+- commit message 用中文写，专业术语保留英文。首行一句话概括改动；改动较多时空一行，按文件或主题列出要点。
+- Author 沿用本机 git config，不加 `--author`，不修改 `user.name`、`user.email`。
+- AI 参与时，在 commit message 末尾空一行，用 `Co-Authored-By` 写上实际使用的完整模型型号，如 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。
 
-## Memory 系统
+## Memory
 
-- `MEMORY.md`：记忆索引，每条一行，格式 `- [标题](memory/文件名.md) — 一句话结论`。**会话开始处理正事前先读它**，了解已有共识。
-- `memory/`：一条记忆一个文件，命名 `YYYY-MM-DD-<主题>.md`，内容包含结论、背景与取舍理由。
-- 写入时机：用户明确说"记下来 / 做个 memory"，或一次讨论得出明确结论时主动提议写入。
-- 更新优先于新增：同一话题已有记忆文件时更新原文件而不是另开新文件；结论被推翻时修改或删除旧记忆，并同步维护 `MEMORY.md` 索引。
-
-## 常规操作
-
-- 不主动 commit / push，除非用户要求。
-- 仓库内没有构建/测试体系，也不需要——demo 各自独立运行即可。
+- 处理正事前先读 `README.md` 索引，了解已有共识。
+- 写入时机：用户说"记下来 / 做个 memory"，或讨论得出明确结论时主动提议。
+- 一条记忆一个文件：`memory/YYYY-MM-DD-<主题>.md`，写结论、背景与取舍理由。
+- 更新优先于新增：同一话题更新原文件；结论被推翻时改 / 删旧文件，并同步 `README.md` 索引。
 
 ## Agent skills
 
-### Issue tracker
-
-Issues 在本仓库的 GitHub Issues（`gh` CLI 读写）。见 `docs/agents/issue-tracker.md`。
-
-### Triage labels
-
-五个 canonical triage 角色用默认 label 名。见 `docs/agents/triage-labels.md`。
-
-### Domain docs
-
-Single-context 布局：根目录 `CONTEXT.md` + `docs/adr/`（按需懒创建）。见 `docs/agents/domain.md`。
+- **Issue tracker**：GitHub Issues（`gh` CLI），详见 `docs/agents/issue-tracker.md`。
+- **Triage labels**：五个 canonical 角色用默认 label 名，详见 `docs/agents/triage-labels.md`。
+- **Domain docs**：single-context 布局，详见 `docs/agents/domain.md`。
