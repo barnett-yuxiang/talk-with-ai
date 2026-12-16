@@ -1,4 +1,4 @@
-.PHONY: skills-check skills-update
+.PHONY: skills-check skills-update clean
 
 # 调用官方项目级 check（已核验的 1.7.1/1.7.2 中等同 update）
 skills-check:
@@ -8,3 +8,9 @@ skills-check:
 # 更新当前项目的 skills（同步更新 skills-lock.json）
 skills-update:
 	npx skills@latest update --project
+
+# 清理被 gitignore 的未跟踪内容（scratch/、data/ 下的临时文件）
+clean:
+	@echo "将清理以下未跟踪内容："
+	git clean -ndX
+	git clean -fdX
